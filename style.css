@@ -1,0 +1,185 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+
+/* === FONDO GALAXIA AZUL-MORADO + ESTRELLAS MÁS BRILLANTES === */
+body {
+  font-family: "Arial", sans-serif;
+  background: radial-gradient(circle at 18% 12%, #7a3fc3 0%, #5420a0 30%, #321060 65%, #1a0635 100%);
+  color: #fff;
+  overflow: hidden;
+  position: relative;
+}
+
+/* NEBULOSA (halo suave morado-azulado) */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(900px 500px at 12% 22%, rgba(200,120,255,0.35), transparent 32%),
+    radial-gradient(700px 400px at 78% 35%, rgba(120,160,255,0.25), transparent 30%),
+    radial-gradient(520px 350px at 50% 72%, rgba(255,150,240,0.2), transparent 26%);
+  mix-blend-mode: screen;
+  filter: blur(16px) saturate(130%);
+  opacity: 1;
+}
+
+/* ESTRELLAS: más brillantes, con halo luminoso */
+body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image:
+    /* estrellas pequeñas más intensas */
+    radial-gradient(circle at 6% 8%,   rgba(255,255,255,1) 1.8px, transparent 2.6px),
+    radial-gradient(circle at 14% 20%, rgba(210,230,255,1) 1.8px, transparent 3px),
+    radial-gradient(circle at 22% 10%, rgba(255,250,230,1) 1.6px, transparent 2.8px),
+    radial-gradient(circle at 32% 28%, rgba(230,230,255,1) 2px, transparent 3.4px),
+    radial-gradient(circle at 42% 14%, rgba(255,255,255,1) 1.6px, transparent 2.8px),
+    radial-gradient(circle at 52% 34%, rgba(200,220,255,1) 2px, transparent 3.6px),
+    radial-gradient(circle at 62% 18%, rgba(255,230,250,1) 2.2px, transparent 3.8px),
+    radial-gradient(circle at 72% 40%, rgba(240,245,255,1) 2px, transparent 3.4px),
+    radial-gradient(circle at 82% 16%, rgba(255,255,255,1) 2.2px, transparent 3.6px),
+    radial-gradient(circle at 92% 32%, rgba(220,240,255,1) 2px, transparent 3.4px),
+
+    /* estrellas medianas con halo brillante */
+    radial-gradient(circle at 18% 45%, rgba(200,220,255,1) 3px, rgba(200,220,255,0.35) 20px, transparent 26px),
+    radial-gradient(circle at 40% 18%, rgba(255,250,230,1) 4px, rgba(255,250,230,0.3) 24px, transparent 28px),
+    radial-gradient(circle at 65% 30%, rgba(220,230,255,1) 3.2px, rgba(220,230,255,0.3) 18px, transparent 22px),
+
+    /* destellos grandes aún más brillantes */
+    radial-gradient(circle at 50% 8%, rgba(255,255,255,1) 7px, rgba(255,255,255,0.25) 45px, transparent 55px),
+    radial-gradient(circle at 80% 60%, rgba(200,220,255,1) 6px, rgba(200,220,255,0.2) 40px, transparent 50px);
+
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  opacity: 1;
+  animation: estrellasBrillo 5s ease-in-out infinite alternate;
+}
+
+/* Animación de parpadeo + brillo */
+@keyframes estrellasBrillo {
+  0%   { opacity: 0.7; filter: brightness(1); }
+  30%  { opacity: 1;   filter: brightness(1.6); }
+  60%  { opacity: 0.8; filter: brightness(1.2); }
+  100% { opacity: 1;   filter: brightness(1.8); }
+}
+/* === FIN FONDO GALAXIA MEJORADO === */
+
+
+/* Canvas (fuegos) */
+#fuegosCanvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Contenido centrado */
+.stage {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Globos */
+.globos {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+.globo {
+  position: relative;
+  width: 80px; height: 100px;
+  border-radius: 50% / 60%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; font-weight: bold;
+  color: #fff;
+  text-shadow: 0 0 5px #000, 0 0 10px #000;
+  animation: flotar 3s ease-in-out infinite alternate;
+  box-shadow: 0 0 20px rgba(255,255,200,0.8);
+}
+.globo:nth-child(odd) { margin-top: 10px; }
+.globo:nth-child(even) { margin-top: -10px; }
+
+.globo.amarillo {
+  background: radial-gradient(circle, #fff7c0, #ffd84d, #ffae00);
+}
+.globo.blanco {
+  background: radial-gradient(circle, #fff, #ddd);
+}
+
+.cuerda {
+  position: absolute;
+  bottom: -60px;
+  left: 50%;
+  width: 2px;
+  height: 60px;
+  background: #fff;
+  animation: cuerdaOndula 2s infinite ease-in-out;
+}
+
+@keyframes flotar {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-20px); }
+}
+@keyframes cuerdaOndula {
+  0% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+  100% { transform: rotate(-5deg); }
+}
+
+/* Mensaje */
+.mensaje h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  text-shadow: 0 0 20px gold;
+}
+.mensaje h2 {
+  font-size: 2rem;
+  color: #ffd84d;
+  text-shadow: 0 0 10px #ffd84d, 0 0 20px #ffb800;
+}
+
+/* Efecto de tipeo */
+.typewriter {
+  overflow: hidden;
+  border-right: .15em solid orange;
+  white-space: nowrap;
+  letter-spacing: .1em;
+  animation: typing 3.5s steps(30, end), blink .75s step-end infinite;
+}
+@keyframes typing { from { width: 0 } to { width: 100% } }
+@keyframes blink { from, to { border-color: transparent } 50% { border-color: orange; } }
+
+/* Ramo */
+.bouquet img {
+  width: 240px;
+  margin-top: 20px;
+  animation: aparecer 2s ease;
+}
+@keyframes aparecer { from { opacity: 0; transform: scale(.8); } to { opacity: 1; transform: scale(1); } }
+
+/* Botón de música */
+#musicBtn {
+  margin-top: 20px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 20px;
+  background: gold;
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 10px gold;
+}
+#musicBtn:hover { background: orange; }

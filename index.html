@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Flores Amarillas — Te quiero</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="stage">
+    <!-- Globos -->
+    <div class="globos">
+      <div class="globo amarillo"><span>❤</span><span class="cuerda"></span></div>
+      <div class="globo blanco"><span>L</span><span class="cuerda"></span></div>
+      <div class="globo amarillo"><span>O</span><span class="cuerda"></span></div>
+      <div class="globo blanco"><span>V</span><span class="cuerda"></span></div>
+      <div class="globo amarillo"><span>E</span><span class="cuerda"></span></div>
+      <div class="globo blanco"><span>❤</span><span class="cuerda"></span></div>
+    </div>
+
+    <!-- Mensaje -->
+    <header class="mensaje">
+      <h1 class="typewriter">Flores para ti</h1>
+      <h2>TE QUIERO 💛</h2>
+    </header>
+
+    <!-- Ramo -->
+    <section class="bouquet">
+      <img src="img/ramo.png" alt="Ramo de girasoles" class="ramo-img" />
+    </section>
+
+    <!-- Botón de música -->
+    <button id="musicBtn">🔊 Música</button>
+    <audio id="bgMusic" loop>
+      <source src="music/miCancion.mp3" type="audio/mpeg" />
+      Tu navegador no soporta audio.
+    </audio>
+  </main>
+
+  <!-- Canvas para fuegos artificiales -->
+  <canvas id="fuegosCanvas"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
